@@ -1,0 +1,103 @@
+{
+  "user": {
+    "id": "user_123",
+    "email": "producer@example.com",
+    "fullName": "Alex Rodriguez",
+    "createdAt": "2024-01-15T10:30:00Z",
+    "updatedAt": "2024-01-15T10:30:00Z"
+  },
+  "project": {
+    "id": "project_456",
+    "userId": "user_123",
+    "trackTitle": "Electric Nights",
+    "artistName": "The Voltage Band",
+    "bpm": 128,
+    "keyScale": "A Minor",
+    "genreTags": ["Pop Rock", "Alternative", "Indie"],
+    "targetDeadline": "2024-03-15",
+    "status": "Recording",
+    "spotifyUrl": null,
+    "youtubeUrl": null,
+    "soundcloudUrl": null,
+    "createdAt": "2024-02-01T09:00:00Z",
+    "updatedAt": "2024-02-10T14:30:00Z"
+  },
+  "channels": [
+    {
+      "id": "channel_001",
+      "projectId": "project_456",
+      "name": "Kick Drum",
+      "instrumentType": "Kick",
+      "isCustom": false,
+      "workflowState": "Mix Ready",
+      "orderIndex": 1,
+      "notes": "Punchy 808-style kick with slight compression",
+      "createdAt": "2024-02-01T09:15:00Z",
+      "updatedAt": "2024-02-08T16:45:00Z"
+    },
+    {
+      "id": "channel_002",
+      "projectId": "project_456",
+      "name": "Snare",
+      "instrumentType": "Snare",
+      "isCustom": false,
+      "workflowState": "Edited",
+      "orderIndex": 2,
+      "notes": "Natural room sound, needs slight EQ boost at 2kHz",
+      "createdAt": "2024-02-01T09:16:00Z",
+      "updatedAt": "2024-02-09T11:20:00Z"
+    },
+    {
+      "id": "channel_003",
+      "projectId": "project_456",
+      "name": "Electric Guitar - Main Riff",
+      "instrumentType": "Electric Guitar",
+      "isCustom": false,
+      "workflowState": "Recorded",
+      "orderIndex": 3,
+      "notes": "Marshall stack recording, double-tracked for chorus sections",
+      "createdAt": "2024-02-01T09:17:00Z",
+      "updatedAt": "2024-02-07T13:30:00Z"
+    },
+    {
+      "id": "channel_004",
+      "projectId": "project_456",
+      "name": "Lead Vocal",
+      "instrumentType": "Lead Vocal",
+      "isCustom": false,
+      "workflowState": "Writing",
+      "orderIndex": 4,
+      "notes": "Verse 1 & 2 completed, working on bridge melody",
+      "createdAt": "2024-02-01T09:18:00Z",
+      "updatedAt": "2024-02-10T10:15:00Z"
+    },
+    {
+      "id": "channel_005",
+      "projectId": "project_456",
+      "name": "Bass Guitar",
+      "instrumentType": "Bass",
+      "isCustom": false,
+      "workflowState": "Idea",
+      "orderIndex": 5,
+      "notes": "Considering slap bass technique for verse sections",
+      "createdAt": "2024-02-01T09:19:00Z",
+      "updatedAt": "2024-02-05T14:00:00Z"
+    }
+  ],
+  "progressCalculation": {
+    "totalChannels": 5,
+    "completedChannels": 1,
+    "progressPercentage": 20.0,
+    "channelStates": {
+      "Idea": 1,
+      "Writing": 1,
+      "Recorded": 1,
+      "Edited": 1,
+      "Mix Ready": 1
+    }
+  },
+  "metadata": {
+    "generatedAt": "2024-02-10T15:00:00Z",
+    "description": "Mock data for 'Electric Nights' - A Pop Rock song by The Voltage Band showcasing various workflow states across different instrument channels"
+  }
+}

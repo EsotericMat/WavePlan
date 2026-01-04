@@ -1,0 +1,87 @@
+// WavePlan Prisma Schema
+// Music Producer Management System
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  fullName  String   @map("full_name")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+  
+  projects  Project[]
+
+  @@map("users")
+}
+
+enum ProjectStatus {
+  PRE_PRODUCTION @map("Pre-Production")
+  RECORDING     @map("Recording")
+  MIXING        @map("Mixing")
+  MASTERING     @map("Mastering")
+  DONE          @map("Done")
+}
+
+model Project {
+  id             String        @id @default(cuid())
+  userId         String        @map("user_id")
+  trackTitle     String        @map("track_title")
+  artistName     String        @map("artist_name")
+  bpm            Int?
+  keyScale       String?       @map("key_scale")
+  genreTags      String[]      @map("genre_tags")
+  targetDeadline DateTime?     @map("target_deadline") @db.Date
+  status         ProjectStatus @default(PRE_PRODUCTION)
+  spotifyUrl     String?       @map("spotify_url")
+  youtubeUrl     String?       @map("youtube_url")
+  soundcloudUrl  String?       @map("soundcloud_url")
+  createdAt      DateTime      @default(now()) @map("created_at")
+  updatedAt      DateTime      @updatedAt @map("updated_at")
+  
+  user     User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  channels Channel[]
+
+  @@map("projects")
+}
+
+enum WorkflowState {
+  IDEA      @map("Idea")
+  WRITING   @map("Writing")
+  RECORDED  @map("Recorded")
+  EDITED    @map("Edited")
+  MIX_READY @map("Mix Ready")
+}
+
+model Channel {
+  id             String        @id @default(cuid())
+  projectId      String        @map("project_id")
+  name           String
+  instrumentType String?       @map("instrument_type")
+  isCustom       Boolean       @default(false) @map("is_custom")
+  workflowState  WorkflowState @default(IDEA) @map("workflow_state")
+  orderIndex     Int           @default(0) @map("order_index")
+  notes          String?
+  createdAt      DateTime      @default(now()) @map("created_at")
+  updatedAt      DateTime      @updatedAt @map("updated_at")
+  
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@map("channels")
+}
+
+model StandardInstrument {
+  id           Int    @id @default(autoincrement())
+  category     String
+  name         String
+  displayOrder Int    @default(0) @map("display_order")
+
+  @@map("standard_instruments")
+}
